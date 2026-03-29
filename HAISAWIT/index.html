@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Kelapa Sawit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h2 class="logo">
+      <span class="logo-info">Info</span><span class="logo-sawit">SAWIT</span>
+    </h2>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+ <header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1> Pembelajaran Kelapa Sawit</h1>
+    <p id="typing-text"></p>
+    <a href="#about" class="btn-hero">Mulai Belajar</a>
+  </div>
+</header>
+  <section id="about" class="content">
+    <div class="card">
+      <h2>Apa itu Kelapa Sawit?</h2>
+      <p>Kelapa sawit memiliki nama ilmiah Elaeis guineensis, yang berasal dari Afrika Barat. Tanaman ini pertama kali ditemukan dan tumbuh secara alami di wilayah tersebut sebelum akhirnya menyebar ke berbagai belahan dunia. Kelapa sawit kemudian diperkenalkan ke Asia, termasuk Indonesia, pada masa penjajahan oleh bangsa Eropa.
+
+Di Indonesia, kelapa sawit pertama kali dibawa oleh pemerintah kolonial Belanda pada tahun 1848. Bibit awalnya ditanam di Kebun Raya Bogor sebagai tanaman koleksi, bukan untuk tujuan perkebunan. Dari situlah kemudian tanaman ini mulai dikembangkan lebih luas. Perkebunan kelapa sawit secara komersial baru dimulai sekitar tahun 1911 oleh seorang pelopor bernama Adrien Hallet dan didukung oleh perusahaan Belanda.
+
+Sejak saat itu, kelapa sawit berkembang pesat di Indonesia karena kondisi iklim yang sangat cocok. Hingga sekarang, Indonesia menjadi salah satu produsen kelapa sawit terbesar di dunia. Tanaman ini memiliki peran penting dalam kehidupan manusia karena menghasilkan minyak yang digunakan dalam berbagai produk sehari-hari, meskipun pengelolaannya tetap harus diperhatikan agar tidak merusak lingkungan..</p>
+    </div>
+    <div class="card">
+      <h2>Manfaat Kelapa Sawit</h2>
+      <div class="manfaat-grid">
+  <div class="manfaat-card">🍳<p>Minyak Goreng</p></div>
+  <div class="manfaat-card">⛽<p>Biodiesel</p></div>
+  <div class="manfaat-card">🧴<p>Kosmetik</p></div>
+  <div class="manfaat-card">🥐<p>Produk Makanan</p></div>
+  <div class="manfaat-card">🕯️<p>Lilin & Pelumas</p></div>
+  <div class="manfaat-card">🧼<p>Produk Kebersihan</p></div>
+  <div class="manfaat-card">💊<p>Industri Farmasi</p></div>
+  <div class="manfaat-card">💰<p>Ekonomi</p></div>
+</div>
+  </section>
+  <section id="quiz" class="quiz">
+    <h2>🧠 Kuis Sawit</h2>
+    <div id="quiz-box">
+      <p id="question"></p>
+      <div id="answers"></div>
+    </div>
+  </section>
+<section id="calculator" class="calculator">
+  <h2>Kalkulator Pemupukan Kelapa Sawit</h2>
+  <form>
+    <label>Umur Tanaman (tahun):</label>
+    <input type="number" placeholder="Contoh: 5" required>
+    <label>Jumlah Pohon:</label>
+    <input type="number" placeholder="Contoh: 100" required>
+    <label>Kadar Nitrogen (N) (%):</label>
+    <input type="number" step="0.01" placeholder="Minimal 0.1%" required>
+    <label>Kadar Fosfor (P) (%):</label>
+    <input type="number" step="0.01" placeholder="Minimal 0.08%" required>
+    <label>Kadar Kalium (K) (%):</label>
+    <input type="number" step="0.01" placeholder="Minimal 0.2%" required>
+    <label>Periode Pemupukan / Tahun:</label>
+    <input type="number" placeholder="Contoh: 2" required>
+    <input type="checkbox" id="toggleHasil">
+    <label for="toggleHasil" class="btn-hitung">Hitung Rekomendasi Pupuk</label>
+    <div class="hasil">
+      <input type="checkbox" id="resetForm">
+<label for="resetForm" class="btn-ulang">🔄 Hitung Ulang</label>
+  <h3>🌱 Rekomendasi</h3>
+  <p>Gunakan pupuk NPK sesuai kebutuhan tanaman</p>
+  <p>Rata-rata: <b>0.5 - 1 kg / pohon</b></p>
+  <p>Pemupukan: <b>2-3 kali per tahun</b></p>
+  <p class="note">💡 Isi data di atas untuk simulasi</p>
+  <button type="reset" class="btn-ulang" onclick="resetHasil()">🔄 Hitung Ulang</button>
+</div>
+  </form>
+</section>
+  <section id="contact" class="quiz">
+    <h2>📞 Contact</h2>
+    <p>Email: sawit@app.com</p>
+    <p>Instagram: @sawitidn</p>
+  </section>
+
+  <script>
+    const quiz = [
+      { q: "Apa nama ilmiah kelapa sawit?", a: ["Elaeis guineensis","Cocos nucifera","Areca catechu"], correct: 0 },
+      { q: "Produk utama dari sawit?", a: ["Minyak","Gula","Kopi"], correct: 0 }
+    ];
+
+    let index = 0;
+
+    function loadQuiz() {
+      const q = quiz[index];
+      document.getElementById("question").innerText = q.q;
+
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+
+      q.a.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => {
+          index++;
+          if (index < quiz.length) loadQuiz();
+          else document.getElementById("quiz-box").innerHTML = "<h3>Selesai 🎉</h3>";
+        };
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function calc(op) {
+      let a = parseFloat(num1.value);
+      let b = parseFloat(num2.value);
+      let r = 0;
+
+      if(op==='+') r=a+b;
+      if(op==='-') r=a-b;
+      if(op==='*') r=a*b;
+      if(op==='/') r=a/b;
+
+      result.innerText = "Hasil: " + r;
+    }
+
+    loadQuiz();
+window.addEventListener("scroll", function() {
+  const nav = document.querySelector(".navbar");
+  nav.classList.toggle("shrink", window.scrollY > 50);
+});
+
+  </script>
+<section class="contact-section">
+  <div class="contact-container">
+    <div class="contact-box">
+      <h2>HAI SAWIT </h2>
+      <p>
+        Institut Teknologi Sawit Indonesia<br>
+         Jalan Willem Iskandar (jl. Pancing),<br>
+        Kelurahan Medan Estate Kecamatan Percut Sei Tuan, Kota Medan 20222.,<br>
+      </p>
+    </div>
+    <div class="contact-box">
+      <h2>Kontak</h2>
+      <p>📞 0812-3456-7890</p>
+      <p>✉️ media@sawitku.co.id</p>
+    </div>
+    <div class="contact-box">
+      <h2>Subscribe</h2>
+      <input type="email" placeholder="Your email address">
+      <button>Submit</button>
+    </div>
+  </div>
+  <div class="social">
+  <a href="https://www.instagram.com/sawitidn?igsh=MTVraDZ4emQ4N2duaQ==" target="_blank">
+    <i class="fab fa-instagram"></i>
+  </a>
+
+  <a href="https://www.tiktok.com/@sawitidn?_r=1&_t=ZS-950DUrpvYJe" target="_blank">
+    <i class="fab fa-tiktok"></i>
+  </a>
+
+  <a href="https://haisawit.co.id/contact#:~:text=Kontak%20*%200852%2D1933%2D0321.%20*%20%5Bemail%20protected%5D" target="_blank">
+    <i class="fab fa-linkedin"></i>
+  </a>
+
+  <a href="https://youtu.be/xwFOda_gIeA?si=Sal9K-LdLi47Q_qX" target="_blank">
+    <i class="fab fa-youtube"></i>
+  </a>
+</div>
+  <p class="copyright">
+    © 2026 haisawit.co.id. All Rights Reserved
+  </p>
+</section>
+</body>
+</html>
